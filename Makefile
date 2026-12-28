@@ -13,6 +13,7 @@ GAME_EXE ?= orig.exe
 APP_NAME  = SilentHill2
 APP_FILE  = SILENT HILL 2
 APP_DISPLAY = SILENT HILL 2
+APP_VERSION = 1.2.0
 BUNDLE_ID = com.sh2-recomp.silent-hill-2
 APP_CATEGORY = public.app-category.adventure-games
 GAME_SRC  = src/game.c
@@ -55,7 +56,7 @@ APP_FLAGS += --lib $(MSC)/lib/libmetalirconverter.dylib
 # Contents/Frameworks.
 DXC ?= $(if $(wildcard prebuilt/dxc/include),prebuilt/dxc,/usr/local)
 APP_FLAGS += --lib $(DXC)/lib/libdxcompiler.dylib
-APP_FLAGS += --min-macos $(MACOS_MIN)
+APP_FLAGS += --min-macos $(MACOS_MIN) --version $(APP_VERSION)
 # No Vulkan: the framework's loader bridge (runtime/vulkan.c) is left out of the link, and src/render/rn_host.c
 # provides what the window code expects from it. (recomp.mk already listed vulkan.o as a prerequisite of boot, so it
 # is still compiled, but never linked.)

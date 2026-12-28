@@ -163,10 +163,12 @@ printf '%s\n' "$GAME" > "$HOME/Library/Application Support/sh2-recomp/game-dir.t
 step 6 "Packaging the app"
 make -s app
 make -s pack-image
+APP_OUT="$ROOT/build/SILENT HILL 2.app"
+APP_VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_OUT/Contents/Info.plist" 2>/dev/null || echo '1.2.0')"
+plutil -replace CFBundleVersion -string "$APP_VER" "$APP_OUT/Contents/Info.plist"
 
 # Bundle pikandchute/fsr4-native-macos (libfsr4hook.dylib + runtime assets) into the app bundle
 # so macOS 26+ uses native FSR 4 automatically, while macOS 15-25 falls back to stock MetalFX.
-APP_OUT="$ROOT/build/SILENT HILL 2.app"
 FSR4_CACHE="$ROOT/build/fsr4-cache"
 if [[ "${SH2_BUNDLE_FSR4:-1}" == "1" ]]; then
     FSR4_HOOK_LOCAL="$HOME/Library/Application Support/fsr4-native-macos/dist/crossover/D3DMetal.framework/Versions/A/libfsr4hook.dylib"
